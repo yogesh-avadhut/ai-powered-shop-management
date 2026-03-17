@@ -1,0 +1,2 @@
+import api from './api'
+export const billingService = { getAll: (p?: any) => api.get('/billings', { params: p }), getById: (id: string) => api.get(`/billings/${id}`), getToday: () => api.get('/billings/today'), getLast7Days: () => api.get('/billings/last7days'), getDeleted: () => api.get('/billings/deleted'), create: (d: any) => api.post('/billings', d), update: (id: string, d: any) => api.patch(`/billings/${id}`, d), softDelete: (id: string) => api.delete(`/billings/${id}`), restore: (id: string) => api.patch(`/billings/${id}/restore`) }

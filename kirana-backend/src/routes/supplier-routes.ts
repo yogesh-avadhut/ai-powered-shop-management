@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { createSupplierController, getAllSuppliersController, getSupplierByIdController, updateSupplierController, softDeleteSupplierController, restoreSupplierController, getDeletedSuppliersController } from "../controllers/supplier-controller";
+const r = Router();
+r.post("/suppliers", createSupplierController);
+r.get("/suppliers", getAllSuppliersController);
+r.get("/suppliers/deleted", getDeletedSuppliersController);
+r.get("/suppliers/:id", getSupplierByIdController);
+r.patch("/suppliers/:id", updateSupplierController);
+r.delete("/suppliers/:id", softDeleteSupplierController);
+r.patch("/suppliers/:id/restore", restoreSupplierController);
+export default r;

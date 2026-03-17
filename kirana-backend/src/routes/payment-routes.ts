@@ -1,0 +1,15 @@
+import { Router } from "express";
+import { createJamaController, createNaveController, getAllPaymentsController, getJamaController, getNaveController, getLast7DaysController, getPaymentByIdController, getCurrentBalanceController, setManualBalanceController, softDeletePaymentController, restorePaymentController } from "../controllers/payment-controller";
+const r = Router();
+r.post("/payments/jama", createJamaController);
+r.get("/payments/jama", getJamaController);
+r.post("/payments/nave", createNaveController);
+r.get("/payments/nave", getNaveController);
+r.get("/payments", getAllPaymentsController);
+r.get("/payments/last7days", getLast7DaysController);
+r.get("/balance", getCurrentBalanceController);
+r.post("/balance/set", setManualBalanceController);
+r.get("/payments/:id", getPaymentByIdController);
+r.delete("/payments/:id", softDeletePaymentController);
+r.patch("/payments/:id/restore", restorePaymentController);
+export default r;

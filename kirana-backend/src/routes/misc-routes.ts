@@ -1,0 +1,14 @@
+import { Router } from "express";
+import { createNoteController, getAllNotesController, deleteNoteController, createUserController, getAllUsersController, getUserByIdController, updateUserController, softDeleteUserController, restoreUserController, getDeletedUsersController } from "../controllers/misc-controller";
+const r = Router();
+r.post("/sticky-notes", createNoteController);
+r.get("/sticky-notes", getAllNotesController);
+r.delete("/sticky-notes/:id", deleteNoteController);
+r.post("/users", createUserController);
+r.get("/users", getAllUsersController);
+r.get("/users/deleted", getDeletedUsersController);
+r.get("/users/:id", getUserByIdController);
+r.patch("/users/:id", updateUserController);
+r.delete("/users/:id", softDeleteUserController);
+r.patch("/users/:id/restore", restoreUserController);
+export default r;

@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { createCustomerController, getAllCustomersController, getCustomerByIdController, updateCustomerController, softDeleteCustomerController, restoreCustomerController, getDeletedCustomersController, recordCustomerPaymentController } from "../controllers/customer-controller";
+const r = Router();
+r.post("/customers", createCustomerController);
+r.get("/customers", getAllCustomersController);
+r.get("/customers/deleted", getDeletedCustomersController);
+r.get("/customers/:id", getCustomerByIdController);
+r.patch("/customers/:id", updateCustomerController);
+r.post("/customers/:id/payment", recordCustomerPaymentController);
+r.delete("/customers/:id", softDeleteCustomerController);
+r.patch("/customers/:id/restore", restoreCustomerController);
+export default r;

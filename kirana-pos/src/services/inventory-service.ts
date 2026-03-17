@@ -1,0 +1,2 @@
+import api from './api'
+export const inventoryService = { getOverview: () => api.get('/inventory/overview'), getLowStock: () => api.get('/inventory/low-stock'), getSmartPrediction: () => api.get('/inventory/smart-prediction'), getProfitAnalysis: () => api.get('/inventory/profit-analysis'), getStockCard: (productId: string) => api.get(`/inventory/stock-card/${productId}`), adjustStock: (d: any) => api.post('/inventory/adjust', d) }

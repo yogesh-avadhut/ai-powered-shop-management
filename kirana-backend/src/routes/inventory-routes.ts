@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { getInventoryOverviewController, getLowStockController, getStockCardController, adjustStockController, getSmartPredictionController, getProfitAnalysisController } from "../controllers/inventory-controller";
+const r = Router();
+r.get("/inventory/overview", getInventoryOverviewController);
+r.get("/inventory/low-stock", getLowStockController);
+r.get("/inventory/smart-prediction", getSmartPredictionController);
+r.get("/inventory/profit-analysis", getProfitAnalysisController);
+r.get("/inventory/stock-card/:productId", getStockCardController);
+r.post("/inventory/adjust", adjustStockController);
+export default r;

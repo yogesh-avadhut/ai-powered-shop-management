@@ -1,0 +1,2 @@
+import api from './api'
+export const customerService = { getAll: () => api.get('/customers'), getById: (id: string) => api.get(`/customers/${id}`), getDeleted: () => api.get('/customers/deleted'), create: (d: any) => api.post('/customers', d), update: (id: string, d: any) => api.patch(`/customers/${id}`, d), recordPayment: (id: string, d: any) => api.post(`/customers/${id}/payment`, d), softDelete: (id: string) => api.delete(`/customers/${id}`), restore: (id: string) => api.patch(`/customers/${id}/restore`) }

@@ -1,0 +1,14 @@
+import { Request, Response } from "express";
+import { createStickyNote, getAllStickyNotes, deleteStickyNote } from "../repository/sticky-note-repository";
+import { createUser, getAllUsers, getUserById, updateUser, softDeleteUser, restoreUser, getDeletedUsers } from "../repository/user-repository";
+import { sendSuccess, sendError, sendNotFound } from "../utils/response";
+export const createNoteController = async (req: Request, res: Response) => { try { return sendSuccess(res, "Note created", await createStickyNote(req.body), 201); } catch (e: any) { return sendError(res, "Failed", e.message); } };
+export const getAllNotesController = async (_req: Request, res: Response) => { try { return sendSuccess(res, "Notes", await getAllStickyNotes()); } catch (e: any) { return sendError(res, "Failed", e.message); } };
+export const deleteNoteController = async (req: Request, res: Response) => { try { const d = await deleteStickyNote(req.params.id); if (!d) return sendNotFound(res); return sendSuccess(res, "Deleted", d); } catch (e: any) { return sendError(res, "Failed", e.message); } };
+export const createUserController = async (req: Request, res: Response) => { try { return sendSuccess(res, "User created", await createUser(req.body), 201); } catch (e: any) { return sendError(res, "Failed", e.message); } };
+export const getAllUsersController = async (_req: Request, res: Response) => { try { return sendSuccess(res, "Users", await getAllUsers()); } catch (e: any) { return sendError(res, "Failed", e.message); } };
+export const getUserByIdController = async (req: Request, res: Response) => { try { const u = await getUserById(req.params.id); if (!u) return sendNotFound(res); return sendSuccess(res, "User", u); } catch (e: any) { return sendError(res, "Failed", e.message); } };
+export const updateUserController = async (req: Request, res: Response) => { try { const u = await updateUser(req.params.id, req.body); if (!u) return sendNotFound(res); return sendSuccess(res, "Updated", u); } catch (e: any) { return sendError(res, "Failed", e.message); } };
+export const softDeleteUserController = async (req: Request, res: Response) => { try { const d = await softDeleteUser(req.params.id); if (!d) return sendNotFound(res); return sendSuccess(res, "Deleted", d); } catch (e: any) { return sendError(res, "Failed", e.message); } };
+export const restoreUserController = async (req: Request, res: Response) => { try { const r = await restoreUser(req.params.id); if (!r) return sendNotFound(res); return sendSuccess(res, "Restored", r); } catch (e: any) { return sendError(res, "Failed", e.message); } };
+export const getDeletedUsersController = async (_req: Request, res: Response) => { try { return sendSuccess(res, "Deleted users", await getDeletedUsers()); } catch (e: any) { return sendError(res, "Failed", e.message); } };

@@ -1,0 +1,10 @@
+import { Request, Response } from "express";
+import { createSupplier, getAllSuppliers, getSupplierById, updateSupplier, softDeleteSupplier, restoreSupplier, getDeletedSuppliers } from "../repository/supplier-repository";
+import { sendSuccess, sendError, sendNotFound } from "../utils/response";
+export const createSupplierController = async (req: Request, res: Response) => { try { return sendSuccess(res, "Supplier created", await createSupplier(req.body), 201); } catch (e: any) { return sendError(res, "Failed", e.message); } };
+export const getAllSuppliersController = async (_req: Request, res: Response) => { try { return sendSuccess(res, "Suppliers fetched", await getAllSuppliers()); } catch (e: any) { return sendError(res, "Failed", e.message); } };
+export const getSupplierByIdController = async (req: Request, res: Response) => { try { const s = await getSupplierById(req.params.id); if (!s) return sendNotFound(res); return sendSuccess(res, "Supplier fetched", s); } catch (e: any) { return sendError(res, "Failed", e.message); } };
+export const updateSupplierController = async (req: Request, res: Response) => { try { const u = await updateSupplier(req.params.id, req.body); if (!u) return sendNotFound(res); return sendSuccess(res, "Updated", u); } catch (e: any) { return sendError(res, "Failed", e.message); } };
+export const softDeleteSupplierController = async (req: Request, res: Response) => { try { const d = await softDeleteSupplier(req.params.id); if (!d) return sendNotFound(res); return sendSuccess(res, "Deleted", d); } catch (e: any) { return sendError(res, "Failed", e.message); } };
+export const restoreSupplierController = async (req: Request, res: Response) => { try { const r = await restoreSupplier(req.params.id); if (!r) return sendNotFound(res); return sendSuccess(res, "Restored", r); } catch (e: any) { return sendError(res, "Failed", e.message); } };
+export const getDeletedSuppliersController = async (_req: Request, res: Response) => { try { return sendSuccess(res, "Deleted suppliers", await getDeletedSuppliers()); } catch (e: any) { return sendError(res, "Failed", e.message); } };

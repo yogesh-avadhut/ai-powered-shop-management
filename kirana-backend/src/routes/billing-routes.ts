@@ -1,0 +1,13 @@
+import { Router } from "express";
+import { createBillingController, getAllBillingsController, getBillingByIdController, updateBillingController, softDeleteBillingController, restoreBillingController, getDeletedBillingsController, getTodayBillingsController, getLast7DaysBillingsController } from "../controllers/billing-controller";
+const r = Router();
+r.post("/billings", createBillingController);
+r.get("/billings", getAllBillingsController);
+r.get("/billings/deleted", getDeletedBillingsController);
+r.get("/billings/today", getTodayBillingsController);
+r.get("/billings/last7days", getLast7DaysBillingsController);
+r.get("/billings/:id", getBillingByIdController);
+r.patch("/billings/:id", updateBillingController);
+r.delete("/billings/:id", softDeleteBillingController);
+r.patch("/billings/:id/restore", restoreBillingController);
+export default r;

@@ -1,0 +1,15 @@
+import { Router } from "express";
+import { createProductController, getAllProductsController, getProductByIdController, getProductByBarcodeController, updateProductController, uploadImageController, softDeleteProductController, restoreProductController, getDeletedProductsController, getLowStockController } from "../controllers/product-controller";
+import { upload } from "../middleware/upload-middleware";
+const r = Router();
+r.post("/products", createProductController);
+r.get("/products", getAllProductsController);
+r.get("/products/deleted", getDeletedProductsController);
+r.get("/products/low-stock", getLowStockController);
+r.get("/products/barcode/:barcode", getProductByBarcodeController);
+r.get("/products/:id", getProductByIdController);
+r.patch("/products/:id", updateProductController);
+r.post("/products/:id/image", upload.single("image"), uploadImageController);
+r.delete("/products/:id", softDeleteProductController);
+r.patch("/products/:id/restore", restoreProductController);
+export default r;

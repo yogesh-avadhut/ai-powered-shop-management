@@ -1,0 +1,2 @@
+import api from './api'
+export const userService = { getAll: () => api.get('/users'), getById: (id: string) => api.get(`/users/${id}`), getDeleted: () => api.get('/users/deleted'), create: (d: any) => api.post('/users', d), update: (id: string, d: any) => api.patch(`/users/${id}`, d), softDelete: (id: string) => api.delete(`/users/${id}`), restore: (id: string) => api.patch(`/users/${id}/restore`) }

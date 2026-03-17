@@ -1,0 +1,2 @@
+import api from './api'
+export const supplierService = { getAll: () => api.get('/suppliers'), getById: (id: string) => api.get(`/suppliers/${id}`), getDeleted: () => api.get('/suppliers/deleted'), create: (d: any) => api.post('/suppliers', d), update: (id: string, d: any) => api.patch(`/suppliers/${id}`, d), softDelete: (id: string) => api.delete(`/suppliers/${id}`), restore: (id: string) => api.patch(`/suppliers/${id}/restore`) }

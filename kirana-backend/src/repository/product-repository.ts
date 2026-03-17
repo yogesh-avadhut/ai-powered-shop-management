@@ -1,0 +1,12 @@
+import Product from "../models/product-model";
+export const createProduct = (data: any) => Product.create(data);
+export const getAllProducts = () => Product.find({ status: "active" }).sort({ listNumber: 1 });
+export const getProductById = (id: string) => Product.findOne({ _id: id, status: "active" });
+export const getProductByBarcode = (barcode: string) => Product.findOne({ barcode, status: "active" });
+export const updateProduct = (id: string, data: any) => Product.findByIdAndUpdate(id, data, { new: true });
+export const softDeleteProduct = (id: string) => Product.findByIdAndUpdate(id, { status: "deleted", deletedAt: new Date() }, { new: true });
+export const restoreProduct = (id: string) => Product.findByIdAndUpdate(id, { status: "active", deletedAt: null }, { new: true });
+export const getDeletedProducts = () => Product.find({ status: "deleted" });
+export const getLowStockProducts = () => Product.find({ status: "active", $expr: { $lte: ["$stock", "$lowStockAlert"] } });
+export const updateStock = (id: string, qty: number) => Product.findByIdAndUpdate(id, { $inc: { stock: qty } }, { new: true });
+export const getLastProduct = () => Product.findOne({ status: "active" }).sort({ createdAt: -1 });
